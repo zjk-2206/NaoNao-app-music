@@ -1,0 +1,1 @@
+{"root":["./src/App.tsx","./src/main.tsx","./src/types.ts","./src/audio/synthEngine.ts","./src/components/HandOverlay.tsx","./src/components/NoteDisplay.tsx","./src/components/SettingsDrawer.tsx","./src/components/TutorialModal.tsx","./src/components/WaveCanvas.tsx","./src/vision/gestureMapper.ts","./src/vision/handTracker.ts"],"version":"5.9.3"}
