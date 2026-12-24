@@ -24,14 +24,25 @@
 ### Estructura del proyecto
 ```text
 NaoNao-app-music/
+├── desktop/            # App de escritorio con Electron (.AppImage / .deb en Linux, .exe en Windows)
 ├── synth-wasm/         # Motor DSP del sintetizador en Rust (compila a WebAssembly)
-├── backend/            # Servidor local en Rust (Axum) para servir la app y guardar ajustes
+├── backend/            # Servidor opcional en Rust (Axum) para servir la app y guardar ajustes
 ├── frontend/           # Interfaz en TypeScript + React + Tailwind + MediaPipe Hands (PWA)
 │   └── public/         # synth.wasm, synth-worklet.js, manifest.webmanifest, sw.js e íconos
-├── start.sh            # Script de compilación y ejecución rápida para Linux / macOS
-├── start.bat           # Script de compilación y ejecución rápida para Windows
+├── start.sh            # Script rápido para Linux / macOS (versión Rust + web)
+├── start.bat           # Script rápido para Windows (versión Rust + web)
 ├── vercel.json         # Configuración lista para publicar el enlace web gratis en Vercel
 └── .gitignore
+```
+
+### App de escritorio (Electron — sin navegador ni Rustup)
+El motor de sonido `synth.wasm` ya viene precompilado, así que puedes abrir o generar el instalador de escritorio directamente:
+```bash
+cd desktop
+npm install
+npm start            # Abre NaoNao como aplicación de escritorio
+npm run build:linux  # Genera instaladores .AppImage y .deb en desktop/release/
+npm run build:win    # Genera instalador .exe y portable para Windows en desktop/release/
 ```
 
 ### Cómo instalar NaoNao (como app desde el enlace web)
@@ -86,14 +97,25 @@ Luego abre `http://localhost:3000` en tu navegador.
 ### Project Structure
 ```text
 NaoNao-app-music/
+├── desktop/            # Electron desktop app (.AppImage / .deb for Linux, .exe for Windows)
 ├── synth-wasm/         # Rust DSP synthesizer engine (compiles to WebAssembly)
-├── backend/            # Local Rust backend (Axum) serving the app & settings API
+├── backend/            # Optional local Rust backend (Axum) serving the app & settings API
 ├── frontend/           # TypeScript + React + Tailwind + MediaPipe Hands UI (PWA)
 │   └── public/         # synth.wasm, synth-worklet.js, manifest.webmanifest, sw.js & icons
-├── start.sh            # One-command build & run script for Linux / macOS
-├── start.bat           # One-command build & run script for Windows
+├── start.sh            # Quick build & run script for Linux / macOS
+├── start.bat           # Quick build & run script for Windows
 ├── vercel.json         # Ready-to-deploy configuration for Vercel HTTPS hosting
 └── .gitignore
+```
+
+### Desktop App (Electron — No Browser or Rustup Required)
+Because `synth.wasm` is already precompiled, you can launch or package the standalone desktop app directly:
+```bash
+cd desktop
+npm install
+npm start            # Launch NaoNao as a standalone desktop window
+npm run build:linux  # Build .AppImage and .deb installers in desktop/release/
+npm run build:win    # Build Windows .exe installer & portable in desktop/release/
 ```
 
 ### How to Install NaoNao (App Install from the Web Link)

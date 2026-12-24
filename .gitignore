@@ -1,6 +1,7 @@
 node_modules/
 dist/
 target/
+desktop/release/
 backend/settings.json
 *.log
 .env
