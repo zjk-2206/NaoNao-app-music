@@ -3,6 +3,8 @@
   "productName": "NaoNao",
   "version": "1.0.0",
   "description": "NaoNao — Sintetizador musical controlado por gestos de manos",
+  "author": "zjk-2206 <zjk-2206@users.noreply.github.com>",
+  "homepage": "https://github.com/zjk-2206/NaoNao-app-music",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
