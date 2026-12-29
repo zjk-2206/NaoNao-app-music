@@ -9,10 +9,26 @@
 <a id="español"></a>
 ## Español
 
-**NaoNao** convierte tu cámara en un sintetizador musical expresivo. Funciona tanto en **computadora (Windows, Linux, macOS)** como en **teléfono (Android e iPhone)**, con un motor de audio escrito en **Rust (compilado a WebAssembly)** para lograr sonido limpio, plano y de baja latencia directamente en el navegador.
+**NaoNao** convierte tu cámara en un sintetizador musical expresivo. Funciona tanto como **aplicación de escritorio (Windows y Linux)** como en **web / teléfono (Android e iPhone)**, con un motor de audio escrito en **Rust (compilado a WebAssembly)** para lograr sonido limpio, plano y de baja latencia.
+
+### Descargar e instalar (sin programar nada)
+
+#### 1. Computadora — Windows y Linux (Releases)
+1. Ve a la sección de [**Releases**](https://github.com/zjk-2206/NaoNao-app-music/releases) de este repositorio.
+2. Descarga el archivo de la última versión según tu sistema:
+   * **Windows:** descarga el `.exe` (instalador o versión portable) y ábrelo con doble clic.
+   * **Linux (Ubuntu / Zorin / Debian):** descarga el `.deb` (doble clic para instalar) o el `.AppImage` (dale permisos de ejecución y ábrelo).
+
+#### 2. Teléfono (Android / iPhone) o PC desde la Web (PWA)
+Si abres el enlace web publicado en Vercel:
+* **Android (Chrome / Edge / Brave):** menú **`⋮`** → **Instalar aplicación**.
+* **iPhone / iPad (Safari):** botón **Compartir** → **Agregar a inicio**.
+* **PC (Chrome / Edge / Brave):** ícono de **Instalar** al lado derecho de la barra de direcciones.
+
+---
 
 ### Controles principales
-* **Mano de notas (izquierda por defecto):** usa los **5 dedos** para disparar notas dentro de la escala elegida (modo *Cantidad 1-5* o *Dedo específico*). Al cerrar el puño o bajar la mano el sonido se detiene.
+* **Mano de notas (izquierda por defecto):** usa los **5 dedos** para disparar notas dentro de la escala elegida (modo *Cantidad 1–5* o *Dedo específico*). Al cerrar el puño o bajar la mano el sonido se detiene.
 * **Mano de graves, agudos y volumen (derecha por defecto):**
   * **Dedos levantados:** dividen el rango total `[a, c]` en conjuntos iguales (`1` a `5` partes configurables) para saltar al instante entre graves y agudos.
   * **Ángulo de inclinación:** afina dentro del conjunto activo.
@@ -24,7 +40,8 @@
 ### Estructura del proyecto
 ```text
 NaoNao-app-music/
-├── desktop/            # App de escritorio con Electron (.AppImage / .deb en Linux, .exe en Windows)
+├── .github/workflows/  # GitHub Actions: compila y publica .exe, .AppImage y .deb en cada Release
+├── desktop/            # App de escritorio con Electron (Windows y Linux)
 ├── synth-wasm/         # Motor DSP del sintetizador en Rust (compila a WebAssembly)
 ├── backend/            # Servidor opcional en Rust (Axum) para servir la app y guardar ajustes
 ├── frontend/           # Interfaz en TypeScript + React + Tailwind + MediaPipe Hands (PWA)
@@ -35,57 +52,43 @@ NaoNao-app-music/
 └── .gitignore
 ```
 
-### App de escritorio (Electron — sin navegador ni Rustup)
-El motor de sonido `synth.wasm` ya viene precompilado, así que puedes abrir o generar el instalador de escritorio directamente:
-```bash
-cd desktop
-npm install
-npm start            # Abre NaoNao como aplicación de escritorio
-npm run build:linux  # Genera instaladores .AppImage y .deb en desktop/release/
-npm run build:win    # Genera instalador .exe y portable para Windows en desktop/release/
-```
-
-### Cómo instalar NaoNao (como app desde el enlace web)
-Una vez publicada la web (HTTPS), cualquier persona puede instalar **NaoNao** sin descargar instaladores pesados ni compilar código:
-
-* **En Android (Chrome / Edge / Brave):**
-  1. Abre el enlace web de NaoNao.
-  2. Toca el menú **`⋮`** (arriba a la derecha) → **Instalar aplicación** (o *Agregar a la pantalla principal*).
-  3. Quedará con el ícono de **NaoNao** en tu teléfono y se abrirá a pantalla completa.
-* **En iPhone / iPad (Safari):**
-  1. Abre el enlace web de NaoNao en **Safari**.
-  2. Toca el botón **Compartir** (cuadrado con flecha hacia arriba) → **Agregar a inicio**.
-* **En computadora — Windows / Linux / macOS (Chrome / Edge / Brave):**
-  1. Abre el enlace web de NaoNao.
-  2. Haz clic en el ícono de **Instalar** (monitor con flecha) en el borde derecho de la barra de direcciones.
-  3. Se creará un acceso directo y se abrirá en su propia ventana como aplicación de escritorio.
-
-### Ejecutar localmente (desarrollo)
-Requisitos: [Rust (`rustup`)](https://rustup.rs/) con target `wasm32-unknown-unknown` y [Node.js](https://nodejs.org/) (v20+).
-
-* **Linux / macOS:**
+### Desarrollo local (opcional)
+* **Probar app de escritorio (Electron, sin necesidad de instalar Rust):**
   ```bash
-  rustup target add wasm32-unknown-unknown
-  cd frontend && npm install && cd ..
-  ./start.sh
+  cd desktop
+  npm install
+  npm start
   ```
-* **Windows (CMD / PowerShell):**
-  ```bat
-  rustup target add wasm32-unknown-unknown
-  cd frontend && npm install && cd ..
-  start.bat
-  ```
-Luego abre `http://localhost:3000` en tu navegador.
+* **Compilar también el sintetizador Rust y correr el backend local:**
+  Requiere [Rust (`rustup`)](https://rustup.rs/) con target `wasm32-unknown-unknown` y [Node.js](https://nodejs.org/) (v20+).
+  * Linux / macOS: `./start.sh`
+  * Windows: `start.bat`
 
 ---
 
 <a id="english"></a>
 ## English
 
-**NaoNao** turns your camera into an expressive real-time music synthesizer. It runs on both **desktop (Windows, Linux, macOS)** and **mobile (Android & iOS)**, powered by a **Rust DSP engine compiled to WebAssembly** for clean, steady, low-latency audio directly in the browser.
+**NaoNao** turns your camera into an expressive real-time music synthesizer. It runs as a **standalone desktop app (Windows & Linux)** and as an installable **web / mobile PWA (Android & iOS)**, powered by a **Rust DSP engine compiled to WebAssembly** for clean, steady, low-latency audio.
+
+### Download & Install (No Setup Required)
+
+#### 1. Desktop — Windows & Linux (GitHub Releases)
+1. Open the [**Releases**](https://github.com/zjk-2206/NaoNao-app-music/releases) page of this repository.
+2. Download the latest installer for your OS:
+   * **Windows:** download the `.exe` (installer or portable) and double-click to run.
+   * **Linux (Ubuntu / Zorin / Debian):** download the `.deb` package or the `.AppImage` (mark as executable and run).
+
+#### 2. Mobile (Android / iPhone) or Desktop via Web (PWA)
+When opening the deployed web link:
+* **Android (Chrome / Edge / Brave):** tap **`⋮`** → **Install app**.
+* **iPhone / iPad (Safari):** tap **Share** → **Add to Home Screen**.
+* **Desktop (Chrome / Edge / Brave):** click the **Install** icon in the address bar.
+
+---
 
 ### Main Controls
-* **Note hand (left by default):** uses all **5 fingers** to trigger notes in the selected scale (*Count 1-5* mode or *Specific finger* mode). Closing your fist or lowering your hand stops the sound cleanly.
+* **Note hand (left by default):** uses all **5 fingers** to trigger notes in the selected scale (*Count 1–5* or *Specific finger* mode). Closing your fist or lowering your hand stops the sound cleanly.
 * **Pitch & volume hand (right by default):**
   * **Raised fingers:** splits the total pitch range `[a, c]` into equal intervals (`1` to `5` configurable partitions) to jump instantly between low and high registers.
   * **Tilt angle:** fine-tunes pitch within the active interval.
@@ -97,7 +100,8 @@ Luego abre `http://localhost:3000` en tu navegador.
 ### Project Structure
 ```text
 NaoNao-app-music/
-├── desktop/            # Electron desktop app (.AppImage / .deb for Linux, .exe for Windows)
+├── .github/workflows/  # GitHub Actions: automatically builds .exe, .AppImage & .deb on Releases
+├── desktop/            # Electron desktop app (Windows & Linux)
 ├── synth-wasm/         # Rust DSP synthesizer engine (compiles to WebAssembly)
 ├── backend/            # Optional local Rust backend (Axum) serving the app & settings API
 ├── frontend/           # TypeScript + React + Tailwind + MediaPipe Hands UI (PWA)
@@ -108,44 +112,14 @@ NaoNao-app-music/
 └── .gitignore
 ```
 
-### Desktop App (Electron — No Browser or Rustup Required)
-Because `synth.wasm` is already precompiled, you can launch or package the standalone desktop app directly:
-```bash
-cd desktop
-npm install
-npm start            # Launch NaoNao as a standalone desktop window
-npm run build:linux  # Build .AppImage and .deb installers in desktop/release/
-npm run build:win    # Build Windows .exe installer & portable in desktop/release/
-```
-
-### How to Install NaoNao (App Install from the Web Link)
-Once deployed over HTTPS, anyone can install **NaoNao** like a native app without compiling anything:
-
-* **Android (Chrome / Edge / Brave):**
-  1. Open the NaoNao web link.
-  2. Tap the **`⋮`** menu → **Install app** (or *Add to Home screen*).
-  3. NaoNao appears on your home screen and launches full-screen.
-* **iPhone / iPad (Safari):**
-  1. Open the NaoNao web link in **Safari**.
-  2. Tap **Share** → **Add to Home Screen**.
-* **Desktop — Windows / Linux / macOS (Chrome / Edge / Brave):**
-  1. Open the NaoNao web link.
-  2. Click the **Install** icon on the right side of the address bar.
-  3. NaoNao installs as a standalone desktop window with its own shortcut.
-
-### Run Locally (Development)
-Requirements: [Rust (`rustup`)](https://rustup.rs/) with the `wasm32-unknown-unknown` target and [Node.js](https://nodejs.org/) (v20+).
-
-* **Linux / macOS:**
+### Local Development (Optional)
+* **Run desktop app (Electron, no Rust setup needed):**
   ```bash
-  rustup target add wasm32-unknown-unknown
-  cd frontend && npm install && cd ..
-  ./start.sh
+  cd desktop
+  npm install
+  npm start
   ```
-* **Windows (CMD / PowerShell):**
-  ```bat
-  rustup target add wasm32-unknown-unknown
-  cd frontend && npm install && cd ..
-  start.bat
-  ```
-Then open `http://localhost:3000` in your browser.
+* **Rebuild Rust WASM synth & run local Rust backend:**
+  Requires [Rust (`rustup`)](https://rustup.rs/) with target `wasm32-unknown-unknown` and [Node.js](https://nodejs.org/) (v20+).
+  * Linux / macOS: `./start.sh`
+  * Windows: `start.bat`
