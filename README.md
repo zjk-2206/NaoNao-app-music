@@ -2,6 +2,8 @@
 
 **Sintetizador musical controlado por gestos de manos en tiempo real** · **Real-time hand-gesture music synthesizer**
 
+🌐 **Probar en vivo / Live Demo:** [https://naonao-app-music.vercel.app/](https://naonao-app-music.vercel.app/)
+
 [Español](#español) | [English](#english)
 
 ---
@@ -20,7 +22,7 @@
    * **Linux (Ubuntu / Zorin / Debian):** descarga el `.deb` (doble clic para instalar) o el `.AppImage` (dale permisos de ejecución y ábrelo).
 
 #### 2. Teléfono (Android / iPhone) o PC desde la Web (PWA)
-Si abres el enlace web publicado en Vercel:
+Abre **[https://naonao-app-music.vercel.app/](https://naonao-app-music.vercel.app/)**:
 * **Android (Chrome / Edge / Brave):** menú **`⋮`** → **Instalar aplicación**.
 * **iPhone / iPad (Safari):** botón **Compartir** → **Agregar a inicio**.
 * **PC (Chrome / Edge / Brave):** ícono de **Instalar** al lado derecho de la barra de direcciones.
@@ -80,7 +82,7 @@ NaoNao-app-music/
    * **Linux (Ubuntu / Zorin / Debian):** download the `.deb` package or the `.AppImage` (mark as executable and run).
 
 #### 2. Mobile (Android / iPhone) or Desktop via Web (PWA)
-When opening the deployed web link:
+Open **[https://naonao-app-music.vercel.app/](https://naonao-app-music.vercel.app/)**:
 * **Android (Chrome / Edge / Brave):** tap **`⋮`** → **Install app**.
 * **iPhone / iPad (Safari):** tap **Share** → **Add to Home Screen**.
 * **Desktop (Chrome / Edge / Brave):** click the **Install** icon in the address bar.
